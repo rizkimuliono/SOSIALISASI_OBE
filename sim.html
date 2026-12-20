@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi penilaian OBE</title>
+<meta name="claude:search" content="Halaman simulasi penilaian berbasis OBE: dosen mengklik level rubrik 1–5 per CPMK untuk tiap mahasiswa, lalu skor CPMK, nilai mata kuliah dan capaian CPL terhitung langsung dalam tabel format Tabel K. Setiap CPMK memakai jenis rubrik berbeda (holistik, analitik, skala persepsi, portofolio) dengan panel rubrik, profil CPL per mahasiswa dan rata-rata capaian CPL kelas. Mirip modul simulasi aplikasi kurikulum OBE untuk pelatihan dosen.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--card:#fff;--ink:#13213C;--mu:#5A6A86;--ln:#E2EBF6;--soft:#F4F8FD;--b:#1F5FD1;--b2:#E3ECFB;--c6:#2F62C9;--c7:#2E8B57;--c8:#C7731F;--red:#D64545;--gold:#E9B949}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2F80ED;outline-offset:1px}
+.w{max-width:1600px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:0 4px 18px #1F5FD10d}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.top h1{font-size:30px;line-height:1.1;font-weight:800}
+.top p{color:var(--mu)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.st{position:relative;border:2px solid var(--gold);background:var(--card);border-radius:14px;padding:12px 16px;transition:background .25s,transform .25s}
+.st b{display:flex;align-items:center;gap:10px;font-size:18px}
+.st b i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.st span{display:block;color:var(--mu);margin-top:4px;padding-left:40px}
+.st.on{background:#FFF6DC;transform:translateY(-2px)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="top">
+ <div><h1>Simulasi penilaian OBE</h1><p>Klik level rubrik → skor CPMK, nilai MK dan capaian CPL langsung terhitung.</p></div>
+</div>
+<div class="steps">
+ <div class="st" id="st1"><b><i>1</i>Dosen memilih level rubrik</b><span>skor = bobot CPMK × skala ÷ 5</span></div>
+ <div class="st" id="st2"><b><i>2</i>Capaian CPMK</b><span>skor ÷ bobot CPMK</span></div>
+ <div class="st" id="st3"><b><i>3</i>Nilai MK</b><span>Σ skor CPMK pada MK</span></div>
+ <div class="st" id="st4"><b><i>4</i>Capaian CPL</b><span>Σ skor CPMK ber-CPL sama ÷ Σ bobotnya</span></div>
+</div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 18px;margin-bottom:14px}
+.bar label{font-weight:700;display:flex;align-items:center;gap:10px}
+.bar input{width:84px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--ink)}
+.btn{border:0;border-radius:10px;padding:0 16px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn.g{background:#3E9E5E;color:#fff}.btn.p{background:#3B82C4;color:#fff}.btn.o{background:var(--card);border:1.5px solid var(--mu)}
+.btn.p.run{background:var(--red)}
+.bar .note{margin-left:auto;color:var(--mu);font-size:14px}
+.live{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.live .card{padding:12px 16px}
+.live small{color:var(--mu);font-weight:600}
+.live b{display:block;font-size:30px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+.live .t{height:6px;border-radius:6px;background:var(--soft);margin-top:6px;overflow:hidden}
+.live .t i{display:block;height:100%;background:var(--b);transition:width .4s}
+@media(max-width:900px){.live{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="card bar">
+ <label for="nm">Mahasiswa <input id="nm" type="number" min="1" max="40" value="4"></label>
+ <label for="tg">Target CPL <input id="tg" type="number" min="1" max="100" value="60"> %</label>
+ <button class="btn g" id="rnd">🎲 Isi acak</button>
+ <button class="btn p" id="play">▶ Putar langkah demi langkah</button>
+ <button class="btn o" id="clr">Kosongkan</button>
+ <span class="note">Contoh pola APTIKOM: MK04 &amp; MK34, CPL06–CPL08 · data latihan</span>
+</div>
+<div class="live">
+ <div class="card"><small>Sel terisi</small><b id="lv1">0%</b><div class="t"><i id="lv1b" style="width:0"></i></div></div>
+ <div class="card"><small>Rata-rata nilai MK04</small><b id="lv2">—</b><div class="t"><i id="lv2b" style="width:0"></i></div></div>
+ <div class="card"><small>Rata-rata nilai MK34</small><b id="lv3">—</b><div class="t"><i id="lv3b" style="width:0"></i></div></div>
+ <div class="card"><small>Mahasiswa capai semua CPL ≥ target</small><b id="lv4">—</b><div class="t"><i id="lv4b" style="width:0"></i></div></div>
+</div>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}
+@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}}
+.hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.hd h2{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
+.n{width:30px;height:30px;border-radius:50%;background:var(--b);color:#fff;display:inline-grid;place-items:center;font-size:15px;flex:none}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tabs button{border:0;background:transparent;font-weight:700;font-size:18px;padding:6px 14px;border-radius:10px;min-height:44px;color:var(--mu)}
+.tabs button.on{background:var(--b);color:#fff}
+.search{padding:10px 18px}
+.search input{width:min(420px,100%);font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--ink)}
+.grd{border-collapse:collapse;width:100%}
+.grd th{text-align:left;font-weight:700;padding:10px 8px;background:var(--soft);vertical-align:bottom;white-space:nowrap}
+.grd th button{border:0;background:none;padding:0;text-align:left;font-weight:800;font-size:16px;display:block}
+.grd th small{display:block;color:var(--mu);font-weight:500;font-size:13px}
+.grd th .ty{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--b2);color:var(--c6);margin-top:3px}
+.grd th.sel{box-shadow:inset 0 -4px 0 var(--b)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.grd td{padding:8px;border-top:1px solid var(--ln);vertical-align:top;white-space:nowrap}
+.grd td.nm{font-weight:600;font-size:17px}
+.grd td.nm small{display:block;color:var(--mu);font-weight:500;font-size:12.5px}
+.lv{display:flex;gap:4px}
+.lv button{width:36px;height:38px;border:1.5px solid var(--ln);background:var(--card);border-radius:9px;font-weight:700;padding:0}
+.lv button:hover{border-color:var(--b)}
+.lv button.on{background:var(--b);border-color:var(--b);color:#fff}
+.lv button.part{background:var(--b2);border-color:var(--b)}
+.cs{font-size:13px;color:var(--mu);margin-top:3px;display:flex;gap:8px;align-items:center}
+.cs a{color:var(--b);font-weight:700;cursor:pointer;text-decoration:underline}
+td.flash{animation:fl .9s}
+@keyframes fl{0%{background:#FFF0B8}100%{background:transparent}}
+td.cur{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
+.foot{padding:12px 18px;color:var(--mu);font-size:14px;border-top:1px solid var(--ln)}
+</style>
+<div class="main">
+ <div class="card">
+  <div class="hd"><h2><span class="n">1</span>Penilaian rubrik oleh dosen</h2><div class="tabs" id="tabs"></div></div>
+  <div class="search"><input id="q" type="search" placeholder="Cari NPM / nama…" aria-label="Cari mahasiswa"></div>
+  <div class="scroll"><table class="grd" id="grid"></table></div>
+  <p class="foot">Klik angka 1–5 pada setiap CPMK. Klik judul CPMK untuk melihat rubriknya. Untuk rubrik analitik, skala persepsi dan portofolio, klik <b>rinci</b> untuk mengisi per kriteria — level akhir dihitung otomatis.</p>
+ </div>
+
+<style>
+.rp .bd{padding:14px 18px;display:grid;gap:10px}
+.rp .meta b{font-size:17px}
+.rp .meta p{color:var(--mu)}
+.tybox{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.tybox b{color:var(--c6)}
+.rt{border-collapse:collapse;width:100%;font-size:14.5px}
+.rt th,.rt td{border:1px solid var(--ln);padding:7px 9px;text-align:left;vertical-align:top}
+.rt th{background:var(--soft)}
+.rt td.c{text-align:center;font-weight:700}
+.rt tr.hit td{background:#FFF6DC}
+.det{border:2px dashed var(--b);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.det .ir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14.5px}
+.det .lv button{width:32px;height:34px}
+.det .res{font-weight:800;font-size:16px}
+.cplav .r{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:10px;align-items:center;font-weight:700}
+.trk{height:22px;background:var(--soft);border-radius:99px;position:relative}
+.trk i{display:block;height:100%;border-radius:99px;transition:width .45s}
+.trk em{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red);border-radius:2px}
+.cplav .s{grid-column:2/4;color:var(--mu);font-size:14px;font-weight:500;margin:-4px 0 6px}
+</style>
+ <div style="display:grid;gap:14px">
+  <div class="card rp">
+   <div class="hd"><h2>📋 Rubrik CPMK terpilih</h2></div>
+   <div class="bd" id="rub"></div>
+  </div>
+  <div class="card rp">
+   <div class="hd"><h2><span class="n">4</span>Rata-rata capaian CPL kelas</h2></div>
+   <div class="bd cplav" id="cav"></div>
+  </div>
+ </div>
+</div>
+
+<style>
+.tk{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tk th,.tk td{border:1px solid var(--ln);padding:7px 8px;text-align:center;white-space:nowrap}
+.tk th{background:var(--b2);font-weight:700}
+.tk th small{display:block;font-weight:500;color:var(--mu)}
+.tk td:first-child,.tk th:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+.tk tr.w td{background:var(--soft);font-weight:700}
+.tk td.lo{color:var(--red);font-weight:800}
+.tk td.ok{color:var(--c7);font-weight:800}
+.tk td.fl{animation:fl .9s}
+.pf{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:16px 18px}
+.pf .card{padding:14px 16px;display:grid;gap:8px}
+.pf h3{font-size:17px}
+.pf .r{display:grid;grid-template-columns:62px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:15px}
+.pf .trk{height:14px}
+</style>
+<div class="card" style="margin-bottom:14px">
+ <div class="hd"><h2><span class="n">2–4</span>Hasil: capaian CPMK, nilai MK, dan capaian CPL (format Tabel K)</h2></div>
+ <div class="scroll"><table class="tk" id="tk"></table></div>
+ <p class="foot">Angka di sel CPMK = skor (bobot × skala ÷ 5). Merah = di bawah target CPL.</p>
+</div>
+<div class="card">
+ <div class="hd"><h2>🎓 Profil capaian CPL per mahasiswa</h2></div>
+ <div class="pf" id="pf"></div>
+</div>
+<p style="color:var(--mu);font-size:14px;margin:12px 4px">Halaman latihan untuk Bimtek Kurikulum OBE Pascasarjana UMA. Data, CPMK dan rubrik adalah contoh; aplikasi resmi: kurobe.uma.ac.id.</p>
+</div>
+
+<script>
+{
+const CPL={CPL06:{c:'var(--c6)',d:'Mampu menganalisis dan memodelkan kebutuhan sistem'},CPL07:{c:'var(--c7)',d:'Mampu merancang dan membangun solusi perangkat lunak'},CPL08:{c:'var(--c8)',d:'Mampu bekerja sama dan berkomunikasi secara profesional'}};
+const LV=['Tidak Kompeten','Kurang Kompeten','Cukup Kompeten','Kompeten','Sangat Kompeten'];
+const PS=['Sangat kurang','Kurang','Cukup','Baik','Sangat baik'];
+const TY={
+ holistik:['Holistik','Satu penilaian menyeluruh: dosen memilih satu level yang paling menggambarkan hasil kerja.'],
+ analitik:['Analitik','Hasil kerja dipecah menjadi beberapa kriteria berbobot; tiap kriteria dinilai 1–5, level akhir = rata-rata berbobot.'],
+ persepsi:['Skala persepsi','Untuk sikap/perilaku yang diamati (mis. kerja tim). Tiap aspek diberi skala Likert 1–5, level akhir = rata-rata.'],
+ portofolio:['Portofolio','Menilai kumpulan karya dari waktu ke waktu (draf → revisi → final + refleksi). Tiap komponen berbobot.']};
+const MK=[
+ {id:'MK04',nm:'Rekayasa Kebutuhan Perangkat Lunak',cp:[
+  {k:'CPMK061',cpl:'CPL06',w:15,t:'holistik',d:'Menjelaskan konsep dan proses rekayasa kebutuhan',lv:['Tidak dapat menjelaskan konsep dasar rekayasa kebutuhan.','Menjelaskan sebagian kecil konsep, banyak keliru.','Menjelaskan konsep utama, contoh masih kurang tepat.','Menjelaskan konsep dengan benar dan memberi contoh relevan.','Menjelaskan secara utuh, mengaitkan antartahap, contoh kontekstual.']},
+  {k:'CPMK062',cpl:'CPL06',w:15,t:'analitik',d:'Menganalisis kebutuhan perangkat lunak',it:[['Identifikasi pemangku kepentingan',30],['Kebutuhan fungsional lengkap & jelas',40],['Kebutuhan non-fungsional terukur',30]]},
+  {k:'CPMK063',cpl:'CPL06',w:20,t:'analitik',d:'Memodelkan kebutuhan dengan UML (use case, activity)',it:[['Ketepatan notasi UML',40],['Kelengkapan skenario',30],['Konsistensi antarmodel',30]]},
+  {k:'CPMK081',cpl:'CPL08',w:15,t:'persepsi',d:'Bekerja sama dalam tim analisis',it:[['Kontribusi gagasan'],['Komunikasi dengan anggota tim'],['Tanggung jawab tugas'],['Menghargai pendapat']]},
+  {k:'CPMK082',cpl:'CPL08',w:15,t:'holistik',d:'Mempresentasikan hasil analisis kebutuhan',lv:['Tidak presentasi / isi tidak relevan.','Presentasi tidak runtut, sulit dipahami.','Runtut tetapi kurang menguasai materi tanya jawab.','Jelas, runtut, menjawab pertanyaan dengan baik.','Sangat meyakinkan, visual efektif, argumentasi kuat.']},
+  {k:'CPMK083',cpl:'CPL08',w:20,t:'portofolio',d:'Menyusun dokumen spesifikasi kebutuhan (SRS)',it:[['Draf awal SRS',25],['Revisi berdasarkan umpan balik',35],['SRS final',30],['Refleksi pembelajaran',10]]}]},
+ {id:'MK34',nm:'Proyek Pengembangan Perangkat Lunak',cp:[
+  {k:'CPMK063',cpl:'CPL06',w:30,t:'analitik',d:'Memodelkan kebutuhan proyek dengan UML',it:[['Ketepatan notasi UML',40],['Kelengkapan skenario',30],['Konsistensi antarmodel',30]]},
+  {k:'CPMK071',cpl:'CPL07',w:40,t:'portofolio',d:'Merancang & membangun aplikasi secara iteratif',it:[['Sprint 1: rancangan & prototipe',25],['Sprint 2: fitur inti',35],['Sprint 3: penyempurnaan',30],['Refleksi & log pengembangan',10]]},
+  {k:'CPMK072',cpl:'CPL07',w:30,t:'holistik',d:'Menguji perangkat lunak dan melaporkan hasilnya',lv:['Tidak melakukan pengujian.','Pengujian sangat terbatas, tanpa kasus uji.','Ada kasus uji dasar, cakupan masih sempit.','Kasus uji memadai, hasil dilaporkan jelas.','Pengujian sistematis (unit & integrasi), laporan & perbaikan lengkap.']}]}];
+const PORT=['Tidak ada / tidak dikumpulkan','Minim, banyak kekurangan','Cukup, ada perbaikan sebagian','Baik dan sesuai harapan','Sangat baik, menunjukkan perkembangan jelas'];
+const CPLS=Object.keys(CPL);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={n:4,tg:60,mk:0,sel:[0,1],det:null,q:'',v:{}};
+const key=(m,c,s)=>m+'|'+c+'|'+s;
+const lvl=(m,c,s)=>{const x=S.v[key(m,c,s)];return x?x.l:null};
+const sk=(m,c,s)=>{const l=lvl(m,c,s);return l==null?null:MK[m].cp[c].w*l/5};
+const r1=x=>Math.round(x*10)/10;
+const fmt=x=>x==null?'—':String(r1(x)).replace('.',',');
+const npm=s=>'24210'+String(1001+s);
+const itW=cp=>cp.it.map(i=>i[1]||1);
+function fromItems(m,c,s){const cp=MK[m].cp[c],o=S.v[key(m,c,s)];const ws=itW(cp);let tw=0,t=0,k=0;o.it.forEach((v,i)=>{if(v){t+=v*ws[i];tw+=ws[i];k++}});o.l=k===cp.it.length?r1(t/tw):(k?r1(t/tw):null);if(o.l==null)delete S.v[key(m,c,s)]}
+function cplVal(s,p){let t=0,w=0,any=false;MK.forEach((mk,m)=>mk.cp.forEach((cp,c)=>{if(cp.cpl===p){w+=cp.w;const x=sk(m,c,s);if(x!=null){t+=x;any=true}}}));return{t,w,pc:any?t/w*100:null}}
+const mkVal=(m,s)=>{let t=0,any=false;MK[m].cp.forEach((cp,c)=>{const x=sk(m,c,s);if(x!=null){t+=x;any=true}});return any?t:null};
+
+function tabs(){$('tabs').innerHTML=MK.map((m,i)=>`<button class="${i===S.mk?'on':''}" data-m="${i}">${m.id}</button>`).join('')}
+function grid(flash){
+ const m=S.mk,mk=MK[m],q=S.q.trim().toLowerCase();
+ let h='<tr><th>Mahasiswa</th>'+mk.cp.map((cp,c)=>`<th class="${S.sel[0]===m&&S.sel[1]===c?'sel':''}"><button data-hc="${c}"><span class="dot" style="background:${CPL[cp.cpl].c}"></span>${cp.k}</button><small>${cp.cpl} · bobot ${cp.w}</small><span class="ty">${TY[cp.t][0]}</span></th>`).join('')+'</tr>';
+ for(let s=0;s<S.n;s++){const nm='Mahasiswa '+(s+1);if(q&&!(nm.toLowerCase().includes(q)||npm(s).includes(q)))continue;
+  h+=`<tr><td class="nm">${nm}<small>${npm(s)}</small></td>`+mk.cp.map((cp,c)=>{const l=lvl(m,c,s),x=sk(m,c,s),isD=S.det&&S.det[0]===m&&S.det[1]===c&&S.det[2]===s;
+   const fl=flash&&flash[0]===m&&flash[1]===c&&flash[2]===s;
+   return `<td class="${fl?'flash':''} ${isD?'cur':''}"><div class="lv">${[1,2,3,4,5].map(k=>`<button data-c="${c}" data-s="${s}" data-l="${k}" title="${k} · ${esc(cp.t==='persepsi'?PS[k-1]:LV[k-1])}" class="${l===k?'on':(l!=null&&Math.round(l)===k?'part':'')}">${k}</button>`).join('')}</div><div class="cs">${x==null?'—':`skor ${fmt(x)} / ${cp.w}`}${l!=null&&l%1?` <span>(skala ${fmt(l)})</span>`:''}${cp.it?` <a data-d="${c}" data-s="${s}" role="button" tabindex="0">rinci</a>`:''}</div></td>`}).join('')+'</tr>'}
+ $('grid').innerHTML=h;
+}
+function rub(){
+ const [m,c]=S.sel,cp=MK[m].cp[c];let h=`<div class="meta"><b>${cp.k} · ${cp.cpl} · bobot ${cp.w}</b> <span style="color:var(--mu)">(ditetapkan prodi)</span><p>${esc(cp.d)} — ${MK[m].id}</p></div><div class="tybox"><b>Rubrik ${TY[cp.t][0]}:</b> ${TY[cp.t][1]}</div>`;
+ const D=S.det&&S.det[0]===m&&S.det[1]===c?S.det[2]:null,cur=D!=null?lvl(m,c,D):null;
+ if(cp.t==='holistik'){h+=`<table class="rt"><tr><th>Skala</th><th>Kriteria</th><th>Skor</th></tr>`+cp.lv.map((d,i)=>`<tr><td class="c">${i+1}</td><td><b>${LV[i]}</b><br>${esc(d)}</td><td class="c">${fmt(cp.w*(i+1)/5)}</td></tr>`).join('')+'</table>'}
+ else if(cp.t==='persepsi'){h+=`<table class="rt"><tr><th>Aspek yang diamati</th>${PS.map((p,i)=>`<th style="text-align:center">${i+1}<br><small>${p}</small></th>`).join('')}</tr>`+cp.it.map(it=>`<tr><td>${esc(it[0])}</td>${PS.map(()=>'<td class="c">○</td>').join('')}</tr>`).join('')+`</table><p style="font-size:14px;color:var(--mu)">Level akhir = rata-rata skala semua aspek.</p>`}
+ else{h+=`<table class="rt"><tr><th>${cp.t==='portofolio'?'Komponen portofolio':'Kriteria'}</th><th>Bobot</th></tr>`+cp.it.map(it=>`<tr><td>${esc(it[0])}</td><td class="c">${it[1]}%</td></tr>`).join('')+`</table><table class="rt"><tr><th>Skala</th><th>Deskripsi umum tiap ${cp.t==='portofolio'?'komponen':'kriteria'}</th></tr>`+(cp.t==='portofolio'?PORT:LV).map((d,i)=>`<tr><td class="c">${i+1}</td><td>${esc(d)}</td></tr>`).join('')+'</table>'}
+ if(cp.it){
+  if(D==null)h+=`<p style="font-size:14.5px;color:var(--mu)">Klik <b>rinci</b> pada sel mahasiswa untuk menilai per ${cp.t==='portofolio'?'komponen':'kriteria'}.</p>`;
+  else{const o=S.v[key(m,c,D)];const its=o&&o.it?o.it:[];
+   h+=`<div class="det"><b>Penilaian rinci · Mahasiswa ${D+1}</b>`+cp.it.map((it,i)=>`<div class="ir"><span>${esc(it[0])}${it[1]?` <small style="color:var(--mu)">(${it[1]}%)</small>`:''}</span><div class="lv">${[1,2,3,4,5].map(k=>`<button data-di="${i}" data-l="${k}" class="${its[i]===k?'on':''}" title="${cp.t==='persepsi'?PS[k-1]:''}">${k}</button>`).join('')}</div></div>`).join('')+`<p class="res">Level akhir: ${cur==null?'—':fmt(cur)} → skor ${cur==null?'—':fmt(cp.w*cur/5)} / ${cp.w}</p></div>`}
+ }
+ $('rub').innerHTML=h;
+}
+function tk(fl){
+ let h1='<tr><th rowspan="3">Mahasiswa</th>',h2='<tr>',h3='<tr>',wr='<tr class="w"><td>Bobot / nilai total</td>',cr='<tr class="w"><td>Bobot CPL per MK</td>';
+ MK.forEach(mk=>{h1+=`<th colspan="${mk.cp.length}">${mk.id}</th><th rowspan="3">Nilai<br>${mk.id}</th>`;
+  const grp=[];mk.cp.forEach(cp=>{const g=grp[grp.length-1];if(g&&g.p===cp.cpl){g.n++;g.w+=cp.w}else grp.push({p:cp.cpl,n:1,w:cp.w})});
+  grp.forEach(g=>{h2+=`<th colspan="${g.n}" style="color:${CPL[g.p].c}">${g.p} · ${g.w}%</th>`;cr+=`<td colspan="${g.n}" style="color:${CPL[g.p].c}">${g.p} = ${g.w}%</td>`});cr+='<td>100%</td>';
+  mk.cp.forEach(cp=>{h3+=`<th>${cp.k}<small>${cp.w}%</small></th>`;wr+=`<td>${cp.w}%</td>`});wr+='<td>100%</td>'});
+ CPLS.forEach(p=>{const src=MK.filter(mk=>mk.cp.some(cp=>cp.cpl===p)).map(mk=>mk.id).join(' & '),w=cplVal(0,p).w;h1+=`<th rowspan="3" style="color:${CPL[p].c}">Nilai ${p}<small>dari ${src}</small></th><th rowspan="3" style="color:${CPL[p].c}">Capaian<br>${p}</th>`;wr+=`<td>${w}%</td><td>100%</td>`;cr+='<td colspan="2"></td>'});
+ let b='';
+ for(let s=0;s<S.n;s++){b+=`<tr><td>Mahasiswa ${s+1}</td>`;MK.forEach((mk,m)=>{mk.cp.forEach((cp,c)=>{const f=fl&&fl[0]===m&&fl[1]===c&&fl[2]===s;b+=`<td class="${f?'fl':''}">${sk(m,c,s)==null?'':fmt(sk(m,c,s))}</td>`});const v=mkVal(m,s);b+=`<td class="${fl&&fl[0]===m&&fl[2]===s?'fl':''}"><b>${v==null?'':fmt(v)}</b></td>`});
+  CPLS.forEach(p=>{const r=cplVal(s,p);const touched=fl&&fl[2]===s&&MK[fl[0]].cp[fl[1]].cpl===p;b+=`<td class="${touched?'fl':''}">${r.pc==null?'':fmt(r.t)}</td><td class="${r.pc==null?'':(r.pc<S.tg?'lo':'ok')} ${touched?'fl':''}">${r.pc==null?'':Math.round(r.pc)+'%'}</td>`});b+='</tr>'}
+ $('tk').innerHTML=h1+'</tr>'+h2+'</tr>'+h3+'</tr>'+wr+'</tr>'+cr+'</tr>'+b;
+}
+function prof(){
+ let h='';for(let s=0;s<S.n;s++){h+=`<div class="card"><h3>Mahasiswa ${s+1}</h3>`+CPLS.map(p=>{const r=cplVal(s,p);return `<div class="r"><span style="color:${CPL[p].c};font-weight:700">${p}</span><div class="trk"><i style="width:${r.pc||0}%;background:${CPL[p].c}"></i><em style="left:${S.tg}%"></em></div><span>${r.pc==null?'—':Math.round(r.pc)+'%'}</span></div>`}).join('')+'</div>'}
+ $('pf').innerHTML=h;
+ $('cav').innerHTML=CPLS.map(p=>{let sum=0,k=0,ok=0;for(let s=0;s<S.n;s++){const r=cplVal(s,p);if(r.pc!=null){sum+=r.pc;k++;if(r.pc>=S.tg)ok++}}const a=k?sum/k:null;return `<div class="r"><span style="color:${CPL[p].c}">${p}</span><div class="trk"><i style="width:${a||0}%;background:${CPL[p].c}"></i><em style="left:${S.tg}%"></em></div><span>${a==null?'—':Math.round(a)+'%'}</span><span class="s">${a==null?'belum ada nilai':`${ok} dari ${k} mahasiswa ≥ ${S.tg}%`} · ${esc(CPL[p].d)}</span></div>`}).join('')+`<p style="color:var(--mu);font-size:14px">Garis merah = target ${S.tg}%.</p>`;
+}
+const tw={};
+function tween(id,to,suf){const el=$(id),from=tw[id]??0;if(to==null){el.textContent='—';tw[id]=0;return}const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/450),v=from+(to-from)*(1-Math.pow(1-p,3));el.textContent=(suf==='%'?Math.round(v):fmt(v))+(suf||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);tw[id]=to}
+function live(){
+ let tot=0,fil=0;MK.forEach((mk,m)=>mk.cp.forEach((cp,c)=>{for(let s=0;s<S.n;s++){tot++;if(lvl(m,c,s)!=null)fil++}}));
+ const pc=tot?fil/tot*100:0;tween('lv1',pc,'%');$('lv1b').style.width=pc+'%';
+ [0,1].forEach(m=>{let a=0,k=0;for(let s=0;s<S.n;s++){const v=mkVal(m,s);if(v!=null){a+=v;k++}}const v=k?a/k:null;tween('lv'+(m+2),v);$('lv'+(m+2)+'b').style.width=(v||0)+'%'});
+ let ok=0,k=0;for(let s=0;s<S.n;s++){const rs=CPLS.map(p=>cplVal(s,p).pc);if(rs.every(x=>x!=null)){k++;if(rs.every(x=>x>=S.tg))ok++}}
+ $('lv4').textContent=k?`${ok} / ${S.n}`:'—';tw.lv4=0;$('lv4b').style.width=(S.n?ok/S.n*100:0)+'%';
+}
+function all(fl){tabs();grid(fl);rub();tk(fl);prof();live();save()}
+function save(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
+function steps(on){[1,2,3,4].forEach(i=>$('st'+i).classList.toggle('on',i===on))}
+let stT;function pulse(){clearTimeout(stT);let i=1;const f=()=>{steps(i);if(i++<4)stT=setTimeout(f,170);else stT=setTimeout(()=>steps(0),400)};f()}
+function setL(m,c,s,l){S.v[key(m,c,s)]={l};const cp=MK[m].cp[c];if(cp.it)S.v[key(m,c,s)].it=cp.it.map(()=>l);all([m,c,s]);pulse()}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.m!=null&&t.closest('#tabs')){S.mk=+t.dataset.m;S.sel=[S.mk,0];S.det=null;all();return}
+ if(t.dataset.hc!=null){S.sel=[S.mk,+t.dataset.hc];S.det=null;all();return}
+ if(t.dataset.d!=null){const c=+t.dataset.d,s=+t.dataset.s;S.sel=[S.mk,c];S.det=[S.mk,c,s];all();document.querySelector('.rp').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(t.dataset.di!=null){const [m,c,s]=S.det;const cp=MK[m].cp[c],k=key(m,c,s);const o=S.v[k]||{l:null};if(!o.it)o.it=cp.it.map(()=>o.l&&Number.isInteger(o.l)?o.l:0);o.it[+t.dataset.di]=+t.dataset.l;S.v[k]=o;fromItems(m,c,s);all([m,c,s]);pulse();return}
+ if(t.dataset.l!=null&&t.dataset.c!=null){const c=+t.dataset.c,s=+t.dataset.s,l=+t.dataset.l;S.sel=[S.mk,c];if(lvl(S.mk,c,s)===l){delete S.v[key(S.mk,c,s)];all([S.mk,c,s])}else setL(S.mk,c,s,l);return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.d!=null)e.target.click()});
+const rl=()=>{const r=Math.random();return r<.08?2:r<.3?3:r<.72?4:5};
+function fillItems(m,c,s){const cp=MK[m].cp[c];if(!cp.it){S.v[key(m,c,s)]={l:rl()};return}const b=rl();S.v[key(m,c,s)]={l:null,it:cp.it.map(()=>Math.max(1,Math.min(5,b+(Math.random()<.35?(Math.random()<.5?-1:1):0))))};fromItems(m,c,s)}
+$('rnd').onclick=()=>{stop();MK.forEach((mk,m)=>mk.cp.forEach((cp,c)=>{for(let s=0;s<S.n;s++)fillItems(m,c,s)}));all();pulse()};
+$('clr').onclick=()=>{stop();S.v={};S.det=null;all()};
+let PT=null;
+function stop(){if(PT){clearTimeout(PT);PT=null;$('play').textContent='▶ Putar langkah demi langkah';$('play').classList.remove('run')}}
+$('play').onclick=()=>{if(PT){stop();return}
+ const q=[];MK.forEach((mk,m)=>{for(let s=0;s<S.n;s++)mk.cp.forEach((cp,c)=>{if(lvl(m,c,s)==null)q.push([m,c,s])})});
+ if(!q.length){S.v={};MK.forEach((mk,m)=>{for(let s=0;s<S.n;s++)mk.cp.forEach((cp,c)=>q.push([m,c,s]))})}
+ $('play').textContent='■ Hentikan';$('play').classList.add('run');
+ const nx=()=>{const it=q.shift();if(!it){stop();return}const [m,c,s]=it;S.mk=m;S.sel=[m,c];S.det=MK[m].cp[c].it?[m,c,s]:null;fillItems(m,c,s);all(it);pulse();PT=setTimeout(nx,matchMedia('(prefers-reduced-motion:reduce)').matches?60:700)};nx()};
+$('nm').addEventListener('change',e=>{S.n=Math.max(1,Math.min(40,+e.target.value||1));e.target.value=S.n;all()});
+$('tg').addEventListener('input',e=>{const v=+e.target.value;if(v>=1&&v<=100){S.tg=v;tk();prof();live();save()}});
+$('q').addEventListener('input',e=>{S.q=e.target.value;grid()});
+const boot=d=>{if(d&&d.v){S=Object.assign(S,d);$('nm').value=S.n;$('tg').value=S.tg;$('q').value=S.q||''}
+ else{[[0,0,0,3],[0,1,0,5]].forEach(([m,c,s,l])=>{S.v[key(m,c,s)]={l};const cp=MK[m].cp[c];if(cp.it)S.v[key(m,c,s)].it=cp.it.map(()=>l)})}
+ all()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
