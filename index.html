@@ -794,7 +794,19 @@ td.l,th.l{text-align:left}
  <aside class="note">Ini kesalahan yang paling sering terjadi di lapangan. Yang paling berbahaya adalah menyamaratakan skor CPMK: akibatnya laporan capaian CPL prodi menjadi tidak bermakna, padahal laporan ini dibaca asesor akreditasi. Ajak dosen menyimpan bukti (lembar jawaban, rubrik terisi) sebagai portofolio mata kuliah.</aside>
 </section>
 
-<!-- ================= 27 PENUTUP ================= -->
+<!-- ================= 33 SIMULASI LENGKAP ================= -->
+<style>
+.simfull{padding:60px 14px 12px;gap:8px;justify-content:flex-start;background:#fff}
+.simfull .t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px}
+.simfull h2{font-size:28px}
+.simfull iframe{flex:1;width:100%;border:1.5px solid var(--ln);border-radius:14px;background:#fff}
+</style>
+<section class="s simfull" data-sec="Simulasi lengkap">
+ <iframe src="sim.html" title="Simulasi penilaian OBE"></iframe>
+ <aside class="note">Mini app simulasi. Urutan peragaan yang disarankan: (1) Tekan “Putar langkah demi langkah” — tunjukkan langkah 1–4 di atas menyala setiap sel terisi, dan Tabel K di bawah ikut berubah. (2) Hentikan, klik judul CPMK062 untuk menunjukkan rubrik analitik, lalu klik “rinci” pada satu mahasiswa dan ubah satu kriteria — level akhir berubah menjadi desimal (mis. 2,7). (3) Tunjukkan CPMK081 (skala persepsi) dan CPMK083 (portofolio). (4) Ubah target CPL dari 60 menjadi 75 dan lihat angka merah bertambah. Untuk kembali ke slide lain, klik di luar bingkai atau pakai tombol navigasi bawah.</aside>
+</section>
+
+<!-- ================= 34 PENUTUP ================= -->
 <style>
 .end{background:linear-gradient(120deg,#0A2A66,#0F4FC4 70%,#2F80ED);color:#fff;z-index:6;text-align:center;align-items:center}
 .end h2{color:#fff;font-size:54px}
@@ -809,18 +821,6 @@ td.l,th.l{text-align:left}
  <div class="sum a" style="--d:2"><span>PL</span><i>→</i><span>CPL</span><i>→</i><span>BK</span><i>→</i><span>CPMK</span><i>→</i><span>MK</span><i>→</i><span>Sub-CPMK</span><i>→</i><span>Rubrik</span><i>→</i><span>Nilai &amp; CQI</span></div>
  <p class="a" style="--d:3">Terima kasih · Sesi tanya jawab<br><b style="color:#fff">kurobe.uma.ac.id</b> · Rizki Muliono, S.Kom, M.Kom</p>
  <aside class="note">Tutup dengan merangkum rantai di tengah layar dari kiri ke kanan, lalu buka sesi tanya jawab. Pertanyaan yang sering muncul: (1) “Bolehkah satu soal UAS mengukur dua CPMK?” — boleh, tetapi skornya harus dipisah per CPMK. (2) “Bagaimana jika CPMK di RPS lama berbeda dengan di aplikasi?” — ikuti data kurikulum terbaru di KUROBE dan perbarui RPS. (3) “Siapa yang menetapkan target capaian?” — prodi/fakultas.</aside>
-</section>
-
-<!-- ================= 34 SIMULASI LENGKAP ================= -->
-<style>
-.simfull{padding:60px 14px 12px;gap:8px;justify-content:flex-start;background:#fff}
-.simfull .t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px}
-.simfull h2{font-size:28px}
-.simfull iframe{flex:1;width:100%;border:1.5px solid var(--ln);border-radius:14px;background:#fff}
-</style>
-<section class="s simfull" data-sec="Simulasi lengkap">
- <iframe src="sim.html" title="Simulasi penilaian OBE"></iframe>
- <aside class="note">Mini app simulasi. Urutan peragaan yang disarankan: (1) Tekan “Putar langkah demi langkah” — tunjukkan langkah 1–4 di atas menyala setiap sel terisi, dan Tabel K di bawah ikut berubah. (2) Hentikan, klik judul CPMK062 untuk menunjukkan rubrik analitik, lalu klik “rinci” pada satu mahasiswa dan ubah satu kriteria — level akhir berubah menjadi desimal (mis. 2,7). (3) Tunjukkan CPMK081 (skala persepsi) dan CPMK083 (portofolio). (4) Ubah target CPL dari 60 menjadi 75 dan lihat angka merah bertambah. Untuk kembali ke slide lain, klik di luar bingkai atau pakai tombol navigasi bawah.</aside>
 </section>
 
 <div class="bar" id="bar"></div>
@@ -847,8 +847,27 @@ td.l,th.l{text-align:left}
  <button id="ratio" title="Ganti rasio layar">16:9</button>
  <button id="nbtn" title="Catatan pembicara (N)">Catatan</button>
  <button id="fs" title="Layar penuh (F)">Layar penuh</button>
+ <button id="pdf" title="Ubah ke PDF (P)">Ubah ke PDF</button>
 </div>
 <div id="notes" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<style id="pgsz">@page{size:1280px 720px;margin:0}</style>
+<style>
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0A2A66;color:#fff;font:600 16px "Plus Jakarta Sans",sans-serif;padding:12px 20px;border-radius:12px;box-shadow:0 8px 30px #0006;z-index:30;display:none;max-width:92vw;text-align:center}
+#toast.on{display:block}
+@media print{
+ html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{position:static!important;display:block!important}
+ .stage{transform:none!important;width:1280px!important;height:auto!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+ .chrome,.bar,.pg,.ctl,#notes,#toast{display:none!important}
+ .s{position:relative!important;inset:auto!important;height:var(--H);opacity:1!important;visibility:visible!important;break-after:page;page-break-after:always;overflow:hidden!important}
+ .s:not(.cover):not(.sect):not(.end){padding-top:56px!important}
+ section.s:last-of-type{break-after:auto;page-break-after:auto}
+ .a{opacity:1!important;transform:none!important}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
 
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
@@ -876,13 +895,24 @@ const tN=()=>{notes.classList.toggle('on');document.getElementById('nbtn').class
 document.getElementById('nbtn').onclick=tN;
 const tF=()=>{try{document.fullscreenElement?document.exitFullscreen():root.requestFullscreen().catch(()=>{})}catch(e){}};
 document.getElementById('fs').onclick=tF;
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),6000)};
+function toPDF(){
+ document.getElementById('pgsz').textContent=`@page{size:1280px ${H}px;margin:0}`;
+ S.forEach(x=>x.classList.add('on'));
+ document.querySelectorAll('#map .e').forEach(p=>{p.style.transition='none';p.style.strokeDashoffset=0});
+ toast('Di jendela cetak, pilih tujuan “Simpan sebagai PDF”, ukuran kertas otomatis, margin “Tidak ada”, dan centang “Grafis latar belakang”.');
+ setTimeout(()=>{try{window.print()}catch(e){toast('Jendela cetak tidak tersedia di sini. Buka file di browser (mis. GitHub Pages), lalu tekan tombol ini lagi.')}},400);
+}
+addEventListener('afterprint',()=>S.forEach((x,i)=>{if(i!==cur)x.classList.remove('on')}));
+document.getElementById('pdf').onclick=toPDF;
+
 document.getElementById('ratio').onclick=e=>{H=H===720?960:720;root.style.setProperty('--H',H+'px');e.currentTarget.textContent=H===720?'16:9':'4:3';fit()};
 addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT')return;
  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();nx()}
  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();pv()}
  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
- else if(e.key==='n'||e.key==='N')tN();else if(e.key==='f'||e.key==='F')tF();
+ else if(e.key==='n'||e.key==='N')tN();else if(e.key==='f'||e.key==='F')tF();else if(e.key==='p'||e.key==='P'){e.preventDefault();toPDF()}
 });
 let tx=0;stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?nx():pv()});
